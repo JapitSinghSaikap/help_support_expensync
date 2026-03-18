@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpenSync – Help &amp; Support</title>
+  <meta name="description" content="Get help with ExpenSync. Browse FAQs by category — Expenses, TapSplit, Dashboard, and Account." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design Tokens — matches app: black BG, purple accent ── */
+    :root {
+      --bg:           #000000;
+      --bg2:          #1c1c1e;
+      --bg3:          #2c2c2e;
+      --border:       rgba(255,255,255,0.1);
+      --text:         #ffffff;
+      --text-2:       rgba(255,255,255,0.6);
+      --text-3:       rgba(255,255,255,0.35);
+      --accent:       #5974e8;
+      --accent-dim:   rgba(89,116,232,0.15);
+      --accent-border:rgba(89,116,232,0.3);
+      --green:        #34c759;
+      --radius:       12px;
+      --font:         'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { opacity: 0.8; }
+
+    /* ── Layout ── */
+    .page { max-width: 680px; margin: 0 auto; padding: 0 20px 80px; }
+
+    /* ── Header ── */
+    header { padding: 52px 0 36px; }
+    .app-row {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .app-icon {
+      width: 52px; height: 52px; border-radius: 13px; flex-shrink: 0;
+      background: linear-gradient(135deg, #5974e8, #9b59b6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 900; color: #fff;
+    }
+    .app-meta { line-height: 1.3; }
+    .app-meta strong { font-size: 1rem; font-weight: 700; }
+    .app-meta span { display: block; font-size: 0.8rem; color: var(--text-3); font-weight: 400; margin-top: 2px; }
+    h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .header-sub { font-size: 0.95rem; color: var(--text-2); }
+
+    /* ── Search bar ── */
+    .search-wrap { position: relative; margin: 24px 0 0; }
+    .search-wrap svg {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      opacity: 0.35; pointer-events: none;
+    }
+    #faq-search {
+      width: 100%; padding: 12px 16px 12px 42px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text); font-size: 0.875rem; font-family: var(--font);
+      outline: none; transition: border-color 0.2s;
+    }
+    #faq-search::placeholder { color: var(--text-3); }
+    #faq-search:focus { border-color: var(--accent); }
+    #no-results {
+      display: none; text-align: center;
+      padding: 40px 0; color: var(--text-3); font-size: 0.9rem;
+    }
+
+    /* ── Category cards grid (matches app 2×2 grid) ── */
+    .categories-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-3);
+      margin: 36px 0 14px;
+    }
+    .categories-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-bottom: 36px;
+    }
+    .cat-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      cursor: pointer; text-decoration: none; color: inherit;
+      display: block;
+      transition: background 0.15s, transform 0.12s;
+    }
+    .cat-card:hover { background: var(--bg3); transform: translateY(-2px); }
+    .cat-card:active { transform: scale(0.97); }
+    .cat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .cat-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+    .cat-count { font-size: 0.78rem; color: var(--text-3); }
+
+    /* ── FAQ sections ── */
+    .faq-section { margin-bottom: 32px; }
+    .faq-section-title {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-3);
+      padding-bottom: 10px; margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 2px; }
+    details {
+      background: var(--bg2);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    details + details { margin-top: 2px; }
+    summary {
+      padding: 16px 18px;
+      font-size: 0.9rem; font-weight: 600; color: var(--text);
+      cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .summary-chevron {
+      flex-shrink: 0; width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--bg3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; color: var(--text-3); margin-top: 1px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    details[open] .summary-chevron {
+      background: var(--accent-dim);
+      color: var(--accent);
+      transform: rotate(180deg);
+    }
+    .faq-body {
+      padding: 0 18px 18px;
+      font-size: 0.875rem; color: var(--text-2); line-height: 1.7;
+      white-space: pre-line;
+    }
+    .was-helpful {
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--text-3); text-align: center;
+    }
+    .helpful-btns { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+    .helpful-btn {
+      padding: 6px 18px; border-radius: 8px; border: none;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .helpful-btn:active { transform: scale(0.95); }
+    .btn-yes { background: rgba(89,116,232,0.18); color: var(--accent); }
+    .btn-no  { background: var(--bg3); color: var(--text-2); }
+    .helpful-btn:hover { opacity: 0.8; }
+    .thanks-msg { font-size: 0.82rem; color: var(--green); margin-top: 6px; }
+
+    /* ── Contact card ── */
+    .contact-section { margin-top: 40px; }
+    .contact-section-title {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-3);
+      padding-bottom: 10px; margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px;
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+    .contact-icon {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      background: var(--accent-dim); border: 1px solid var(--accent-border);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .contact-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+    .contact-sub { font-size: 0.82rem; color: var(--text-2); margin-bottom: 10px; }
+    .contact-email {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent); color: #fff;
+      padding: 8px 16px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600;
+      transition: opacity 0.15s;
+    }
+    .contact-email:hover { opacity: 0.85; }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 48px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-3);
+      text-align: center; line-height: 1.8;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.6rem; }
+      .categories-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .cat-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <header>
+      <div class="app-row">
+        <div class="app-icon">E</div>
+        <div class="app-meta">
+          <strong>ExpenSync</strong>
+          <span>Smart Expense Tracking · iOS</span>
+        </div>
+      </div>
+      <h1>Help &amp; Support</h1>
+      <p class="header-sub">Find answers, troubleshoot issues, or get in touch with us.</p>
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="faq-search" type="search" placeholder="Search for articles, FAQs…" autocomplete="off" />
+      </div>
+    </header>
+
+    <!-- Category Cards (mirrors the app's 2×2 grid) -->
+    <div class="categories-label">Browse by Category</div>
+    <div class="categories-grid">
+      <a class="cat-card" href="#expenses">
+        <div class="cat-icon">💳</div>
+        <div class="cat-title">Expenses</div>
+        <div class="cat-count">5 articles</div>
+      </a>
+      <a class="cat-card" href="#tapsplit">
+        <div class="cat-icon">👥</div>
+        <div class="cat-title">TapSplit</div>
+        <div class="cat-count">4 articles</div>
+      </a>
+      <a class="cat-card" href="#dashboard">
+        <div class="cat-icon">📊</div>
+        <div class="cat-title">Dashboard</div>
+        <div class="cat-count">3 articles</div>
+      </a>
+      <a class="cat-card" href="#account">
+        <div class="cat-icon">👤</div>
+        <div class="cat-title">Account</div>
+        <div class="cat-count">2 articles</div>
+      </a>
+    </div>
+
+    <!-- FAQ: Expenses -->
+    <div class="faq-section" id="expenses">
+      <div class="faq-section-title">Expenses</div>
+      <div class="faq-list">
+
+        <details>
+          <summary>
+            How do I log an expense?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">ExpenSync offers three ways to log expenses:
+
+1. Manual Entry – Tap the '+' button on the Dashboard or Expenses tab, choose 'Manual Entry', then fill in the amount, vendor, category, and date.
+
+2. SMS Import – Choose 'Log SMS' from Quick Actions. ExpenSync reads your banking SMS messages and automatically detects the transaction amount, vendor, and date.
+
+3. Scan Receipt – Choose 'Scan Receipt' from Quick Actions to open your camera. Take a photo of any receipt and the OCR engine will extract the details.
+
+All three methods earn you XP!
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            How does SMS expense detection work?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">When you choose 'Log SMS', ExpenSync reads your banking SMS messages and uses pattern matching to extract:
+
+• Transaction amount
+• Whether it's a debit or credit
+• Vendor/merchant name
+• Date of transaction
+• Masked account number
+
+The parser supports Indian banking formats including UPI, debit cards, and net banking.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            How does receipt scanning work?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">Choose 'Scan Receipt' from Quick Actions to open your camera. Take a clear photo of any receipt. The OCR (Optical Character Recognition) engine processes the image and extracts expense details automatically. You can review and edit the extracted data before saving.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            What categories are available?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">ExpenSync supports the following categories: Food, Travel, Shopping, Bills &amp; Utilities, and Other. Each category has its own color coding in the dashboard and expense charts for easy visual identification.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            Can I edit or delete an expense?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">Yes! In the Expenses tab, you can swipe left on any recent expense to delete it. Note that deleting an expense will deduct XP from your profile.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+
+    <!-- FAQ: TapSplit -->
+    <div class="faq-section" id="tapsplit">
+      <div class="faq-section-title">TapSplit</div>
+      <div class="faq-list">
+
+        <details>
+          <summary>
+            How does TapSplit work?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">TapSplit lets you split expenses with friends:
+
+1. Go to the TapSplit tab
+2. Tap '+' to create a new session
+3. Give it a name (e.g. 'Dinner at Mario's') and choose a category (Food, Travel, Shopping, Bills, etc.)
+4. Add participants to the session
+5. Log expenses within the session — each participant's share is calculated automatically
+
+You can filter sessions by Hosted, Participated, or by category. Long-press a session card to delete it.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            How do I create a TapSplit session?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">Go to the TapSplit tab and tap the '+' button on the top right. Enter a session name, select a category (Food, Travel, Shopping, Bills, Other), and add participants. The session will appear in your 'Active' list.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            How do I filter TapSplit sessions?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">Use the segmented control at the top to switch between Active and Completed sessions. Tap the filter button to filter by:
+
+• Status: All, Hosted (sessions you created), or Participated (sessions you joined)
+• Category: Food, Travel, Shopping, Bills, Other
+
+You can also use the search bar to find sessions by name.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            How do I delete a session?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">Long-press on any session card in the TapSplit tab. A confirmation alert will appear warning you that all participants and associated data will be permanently deleted, and you will lose XP earned from that session.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+
+    <!-- FAQ: Dashboard -->
+    <div class="faq-section" id="dashboard">
+      <div class="faq-section-title">Dashboard</div>
+      <div class="faq-list">
+
+        <details>
+          <summary>
+            What is the XP system?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">ExpenSync gamifies your expense tracking with an XP &amp; leveling system!
+
+• You earn XP every time you log an expense or create a TapSplit session
+• XP needed per level = Level × 100 (e.g. Level 2 needs 200 XP)
+• Your current level and XP progress are shown on the Dashboard
+• Deleting sessions or expenses will deduct XP, so track responsibly!
+
+The XP system encourages consistent financial tracking habits.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            How do the expense charts work?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">The Expenses tab has three chart views you can swipe between:
+
+1. Categories – A pie/bar chart showing spending by category
+2. This Week – A trend line showing daily spending for the current week
+3. This Month – Bar chart showing monthly spending over the last several months
+
+The trend arrows (▲▼) show percentage changes compared to the previous period.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            What does the Dashboard show?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">The Dashboard displays:
+
+• Your name and total spent this month
+• Month-over-month spending change (percentage)
+• Top 3 spending categories with amounts
+• XP level and progress bar
+• Recent TapSplit sessions
+• Quick Action buttons to add expenses
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+
+    <!-- FAQ: Account -->
+    <div class="faq-section" id="account">
+      <div class="faq-section-title">Account</div>
+      <div class="faq-list">
+
+        <details>
+          <summary>
+            How do I change my name?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">Go to your Profile (tap your avatar on the Dashboard). Tap the pencil (edit) icon next to your name. Type your new name and press Return to save. The change will reflect across the app immediately.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            Where can I view the Privacy Policy and Terms?
+            <span class="summary-chevron">▼</span>
+          </summary>
+          <div class="faq-body">Go to your Profile screen. Under the 'Legal' section, you'll find links to both the Privacy Policy and Terms of Service. Tap either to view the full document.
+            <div class="was-helpful">Was this helpful?
+              <div class="helpful-btns">
+                <button class="helpful-btn btn-yes" onclick="markHelpful(this)">👍 Yes</button>
+                <button class="helpful-btn btn-no"  onclick="markHelpful(this)">👎 No</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+
+    <!-- No results -->
+    <div id="no-results">🔍 No results found for "<span id="no-results-term"></span>"</div>
+
+    <!-- Contact -->
+    <div class="contact-section">
+      <div class="contact-section-title">Still Need Help?</div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-title">Contact Support</div>
+          <div class="contact-sub">We typically respond within 24 hours on business days.</div>
+          <a href="mailto:aniket.bhatia0329@gmail.com" class="contact-email">
+            aniket.bhatia0329@gmail.com
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      © 2026 ExpenSync · Version 1.0<br/>
+      <span style="font-size:0.72rem; opacity:0.5; margin-top:4px; display:block;">Available on the App Store · Requires iOS 17+</span>
+    </footer>
+
+  </div>
+
+  <script>
+    // ── Was this helpful ──────────────────────────────
+    function markHelpful(btn) {
+      const container = btn.closest('.was-helpful');
+      const btns = container.querySelector('.helpful-btns');
+      btns.style.display = 'none';
+      const thanks = document.createElement('div');
+      thanks.className = 'thanks-msg';
+      thanks.textContent = '✅ Thanks for your feedback!';
+      container.appendChild(thanks);
+    }
+
+    // ── Live FAQ Search ───────────────────────────────
+    const searchInput = document.getElementById('faq-search');
+    const noResults   = document.getElementById('no-results');
+    const noResultsTerm = document.getElementById('no-results-term');
+    const allDetails  = Array.from(document.querySelectorAll('details'));
+    const allSections = Array.from(document.querySelectorAll('.faq-section'));
+    const catGrid     = document.querySelector('.categories-grid');
+    const catLabel    = document.querySelector('.categories-label');
+
+    searchInput.addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+
+      if (!q) {
+        // Restore everything
+        allDetails.forEach(d => { d.style.display = ''; d.open = false; });
+        allSections.forEach(s => s.style.display = '');
+        catGrid.style.display = '';
+        catLabel.style.display = '';
+        noResults.style.display = 'none';
+        return;
+      }
+
+      // Hide category grid while searching
+      catGrid.style.display = 'none';
+      catLabel.style.display = 'none';
+
+      let anyMatch = false;
+      allDetails.forEach(d => {
+        const text = d.textContent.toLowerCase();
+        const match = text.includes(q);
+        d.style.display = match ? '' : 'none';
+        if (match) { d.open = true; anyMatch = true; }
+        else { d.open = false; }
+      });
+
+      // Show/hide sections based on visible children
+      allSections.forEach(section => {
+        const visible = section.querySelectorAll('details:not([style*="display: none"])').length;
+        section.style.display = visible > 0 ? '' : 'none';
+      });
+
+      noResults.style.display = anyMatch ? 'none' : 'block';
+      noResultsTerm.textContent = this.value.trim();
+    });
+  </script>
+</body>
+</html>
